@@ -1,0 +1,68 @@
+/* Base styles */
+body {
+    font-family: 'Merriweather', serif;
+    background-color: #f9fafb; /* Gris très clair */
+    color: #1f2937; /* Gris foncé */
+}
+
+/* Invitation Preview Styles */
+.invitation-preview {
+    background: #f3f4f6; /* Gris sobre */
+    border: 2px solid #9ca3af; /* Gris neutre */
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    max-width: 500px;
+    color: #374151; /* Texte gris foncé */
+    transition: all 0.3s ease-in-out;
+}
+
+.invitation-preview h3 {
+    text-align: center;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #111827; /* Noir doux */
+}
+
+.invitation-preview pre {
+    white-space: pre-wrap;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    font-style: italic;
+    color: #4b5563;
+}
+
+/* Hover effet très léger */
+.invitation-preview:hover {
+    transform: scale(1.01);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Fade-in animation */
+.fade-in {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .invitation-preview {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .invitation-preview h3 {
+        font-size: 1.2rem;
+    }
+
+    .invitation-preview pre {
+        font-size: 0.9rem;
+    }
+}

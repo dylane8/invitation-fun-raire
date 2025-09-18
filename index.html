@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitation aux Funérailles de Papa Ngassi</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3.2.0/dist/email.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="bg-gray-100 font-merriweather text-gray-800">
+  <div class="container max-w-6xl mx-auto px-4">
+    <header class="bg-gradient-to-r from-yellow-50 to-yellow-200 text-center py-8 shadow-lg">
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Invitation aux Funérailles de
+
+ Papa Ngassi</h1>
+      <p class="mt-2 text-sm md:text-base text-gray-600">Famille Mo'o Lekong — Tous droits réservés</p>
+    </header>
+
+    <main>
+      <section class="about py-8 fade-in">
+        <h2 class="text-2xl md:text-3xl font-semibold text-center text-gray-900 mb-4">À propos</h2>
+        <p class="text-base md:text-lg text-gray-700 text-center max-w-3xl mx-auto">
+          Papa Ngassi nous a quittés, laissant derrière lui un héritage de sagesse, d’amour et de souvenirs précieux. 
+          Ce site a été créé pour faciliter la diffusion des invitations et permettre à chacun de personnaliser son billet d’invitation.
+        </p>
+        <div class="candle flex justify-center mt-4">
+          <img src="assets/candle.jpg" alt="Bougie allumée" class="h-16 md:h-20 rounded-full">
+        </div>
+      </section>
+
+      <section class="form-section py-8 fade-in">
+        <h2 class="text-2xl md:text-3xl font-semibold text-center text-gray-900 mb-4">Formulaire d’Invitation</h2>
+        <form id="invitationForm" class="bg-white p-6 rounded-lg shadow-md max-w-lg mx-auto" aria-label="Formulaire d'invitation">
+          <div class="mb-4">
+            <label for="recipient" class="block text-sm font-medium text-gray-700">Nom du destinataire</label>
+            <input type="text" id="recipient" name="recipient" placeholder="👤 Nom ou Couple (M./Mme)" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500" aria-required="true">
+          </div>
+          <div class="mb-4">
+            <label for="phoneInput" class="block text-sm font-medium text-gray-700">Numéro de téléphone</label>
+            <input type="tel" id="phoneInput" name="phone" placeholder="📱 Numéro (ex: +237123456789)" class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500">
+            <div id="phoneList" class="mt-2 flex flex-wrap gap-2"></div>
+          </div>
+          <div class="mb-4">
+            <label for="email" class="block text-sm font-medium text-gray-700">Adresse e-mail</label>
+            <input type="email" id="email" name="email" placeholder="✉️ Email" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500" aria-required="true">
+          </div>
+          <div class="mb-4 flex flex-col md:flex-row gap-4">
+            <div class="flex-1">
+              <label for="date" class="block text-sm font-medium text-gray-700">Date</label>
+              <input type="date" id="date" name="date" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500" aria-required="true">
+            </div>
+            <div class="flex-1">
+              <label for="time" class="block text-sm font-medium text-gray-700">Heure</label>
+              <input type="time" id="time" name="time" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500" aria-required="true">
+            </div>
+          </div>
+          <div class="mb-4">
+            <label for="location" class="block text-sm font-medium text-gray-700">Lieu</label>
+            <input type="text" id="location" name="location" placeholder="📍 Lieu (ex: Église de Yaoundé)" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500" aria-required="true">
+          </div>
+          <div class="mb-4">
+            <label for="template" class="block text-sm font-medium text-gray-700">Modèle d'invitation</label>
+            <select id="template" name="template" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500" aria-required="true">
+              <option value="" disabled selected>Sélectionnez un modèle</option>
+              <option value="1">🕯️ Modèle 1</option>
+              <option value="2">🕯️ Modèle 2</option>
+              <option value="3">🕯️ Modèle 3</option>
+              <option value="4">🕯️ Modèle 4</option>
+              <option value="5">🕯️ Modèle 5</option>
+              <option value="6">🕯️ Modèle 6</option>
+              <option value="7">🕯️ Modèle 7</option>
+              <option value="8">🕯️ Modèle 8</option>
+              <option value="9">🕯️ Modèle 9</option>
+              <option value="10">🕯️ Modèle 10</option>
+            </select>
+          </div>
+          <div class="flex justify-center gap-4">
+            <button type="submit" class="bg-yellow-600 text-white px-4 py-2 rounded-md hover:bg-yellow-700 transition" aria-label="Envoyer l'invitation">📩 Envoyer</button>
+            <button type="button" id="downloadBtn" class="bg-gray-600 text-white px-4 py-2 rounded-md hover:bg-gray-700 transition" aria-label="Télécharger l'invitation">⬇️ Télécharger</button>
+          </div>
+        </form>
+        <p id="confirmationMessage" class="hidden text-green-600 text-center mt-4">✅ Invitation envoyée avec succès !</p>
+        <div id="preview" class="invitation-preview mt-6 hidden"></div>
+      </section>
+
+      <section class="templates py-8 fade-in">
+        <h2 class="text-2xl md:text-3xl font-semibold text-center text-gray-900 mb-4">Modèles d’Invitation</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="invitation-preview"><h3>Modèle 1</h3><pre>Funérailles de Papa Ngassi
+M./Mme : [Nom]
+A l’honneur de vous inviter à la cérémonie des funérailles de Papa Ngassi.
+Date : [Date]  |  Heure : [Heure]  |  Lieu : [Lieu]
+Veuillez vous joindre à la famille pour rendre un dernier hommage.
+Famille Mo'o Lekong.</pre></div>
+          <div class="invitation-preview"><h3>Modèle 2</h3><pre>Invitation aux Obsèques de Papa Ngassi
+M./Mme : [Nom]
+La famille Ngassi vous convie à la cérémonie funéraire de leur regretté Papa Ngassi.
+Date : [Date]  |  Heure : [Heure]  |  Lieu : [Lieu]
+Votre présence et vos prières seront d’un grand réconfort.</pre></div>
+          <div class="invitation-preview"><h3>Modèle 3</h3><pre>Hommage à Papa Ngassi
+M./Mme : [Nom]
+Vous êtes cordialement invité(e) à assister aux funérailles de Papa Ngassi.
+Date : [Date]  |  Heure : [Heure]  |  Lieu : [Lieu]
+Merci de partager ce moment de recueillement avec la famille.</pre></div>
+          <div class="invitation-preview"><h3>Modèle 4</h3><pre>Cérémonie Funéraire de Papa Ngassi
+M./Mme : [Nom]
+Nous vous invitons à honorer la mémoire de Papa Ngassi.
+Date : [Date]  |  Heure : [Heure]  |  Lieu : [Lieu]
+Votre présence est un soutien précieux pour la famille.</pre></div>
+          <div class="invitation-preview"><h3>Modèle 5</h3><pre>Invitation à la Commémoration
+M./Mme : [Nom]
+La famille Mo'o Lekong vous convie à la commémoration de Papa Ngassi.
+Date : [Date]  |  Heure : [Heure]  |  Lieu : [Lieu]
+Venez partager vos souvenirs et vos prières.</pre></div>
+          <div class="invitation-preview"><h3>Modèle 6</h3><pre>Rassemblement Funéraire
+M./Mme : [Nom]
+Vous êtes invité(e) à la cérémonie funéraire de Papa Ngassi.
+Date : [Date]  |  Heure : [Heure]  |  Lieu : [Lieu]
+Nous apprécierions votre présence pour rendre hommage.</pre></div>
+          <div class="invitation-preview"><h3>Modèle 7</h3><pre>Invitation Solennelle
+M./Mme : [Nom]
+La famille Ngassi vous convie à une cérémonie solennelle en mémoire de Papa Ngassi.
+Date : [Date]  |  Heure : [Heure]  |  Lieu : [Lieu]
+Merci de vous joindre à nous pour ce moment de recueillement.</pre></div>
+          <div class="invitation-preview"><h3>Modèle 8</h3><pre>Cérémonie d’Hommage
+M./Mme : [Nom]
+Nous invitons nos proches à rendre hommage à Papa Ngassi.
+Date : [Date]  |  Heure : [Heure]  |  Lieu : [Lieu]
+Votre présence sera un soutien moral pour la famille.</pre></div>
+          <div class="invitation-preview"><h3>Modèle 9</h3><pre>Rendez-vous Funéraire
+M./Mme : [Nom]
+Venez assister à la cérémonie des funérailles de Papa Ngassi.
+Date : [Date]  |  Heure : [Heure]  |  Lieu : [Lieu]
+Partagez ce moment avec nous et soutenez la famille.</pre></div>
+          <div class="invitation-preview"><h3>Modèle 10</h3><pre>Dernier Hommage à Papa Ngassi
+M./Mme : [Nom]
+Joignez-vous à la famille Mo'o Lekong pour le dernier hommage à Papa Ngassi.
+Date : [Date]  |  Heure : [Heure]  |  Lieu : [Lieu]
+Votre présence est précieuse.</pre></div>
+        </div>
+      </section>
+
+      <section class="contact py-8 fade-in">
+        <h2 class="text-2xl md:text-3xl font-semibold text-center text-gray-900 mb-4">Contact</h2>
+        <p class="text-base md:text-lg text-gray-700 text-center">
+          Pour toute question ou demande particulière, veuillez contacter la famille Ngassi à l’adresse : 
+          <a href="mailto:contact@ngassi.com" class="text-yellow-600 hover:underline">contact@ngassi.com</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center py-4">
+      <p>&copy; 2025 Famille Mo'o Lekong — Tous droits réservés. Papa Kisito, By Piebeng Dylane</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
